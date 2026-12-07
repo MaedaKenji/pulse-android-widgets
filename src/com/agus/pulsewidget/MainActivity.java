@@ -386,15 +386,15 @@ public class MainActivity extends Activity {
         contentContainer.addView(sectionTitle("Global Widget Theme"));
 
         String[] styleNames = {
-                "Wallpaper Monet (Auto Matte Charcoal & Warm Taupe)",
-                "Material You / Islamic Emerald",
+                "Wallpaper Monet (Pure Dark #171717)",
+                "Material You (Unified System Dynamic)",
                 "Nothing OS (Matte Dark + Red)",
                 "Minimal Glass (Frosted Translucent)"
         };
         String[] styleDescs = {
-                "Reads your phone's live wallpaper colors (matte dark & warm sand)",
-                "Dynamic album colors for Music, Emerald & Gold for Salah",
-                "Deep matte #111111 cards with signature red accents",
+                "Pure matte dark #171717 cards + warm wallpaper accent on all widgets",
+                "Consistent Android Material You tonal surface & accent across all widgets",
+                "Deep matte #141414 cards with signature red accents",
                 "Semi-transparent dark glass that blends with your wallpaper"
         };
         int[] styleValues = {

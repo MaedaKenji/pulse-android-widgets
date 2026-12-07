@@ -107,15 +107,16 @@ public class DashboardWidgetRenderer {
             ringAccent = 0xFF5EEAD4;
             trackColor = 0x2EFFFFFF;
         } else {
-            // Pure matte dark tiles directly on wallpaper
+            // Unified Material You across all widgets
+            MonetColors m = MonetColors.materialYou(context);
             views.setViewVisibility(R.id.bg_surface, android.view.View.GONE);
             for (int id : tileBgIds) {
                 views.setImageViewResource(id, R.drawable.bg_bento_tile_matte);
-                views.setInt(id, "setColorFilter", 0xFF171717);
+                views.setInt(id, "setColorFilter", m.tileSurface);
             }
-            warmAccent = 0xFF9A8E7E;
-            ringAccent = 0xFFB8AC9B;
-            trackColor = 0xFF2C2B29;
+            warmAccent = m.accent;
+            ringAccent = m.accentSoft;
+            trackColor = m.trackDark;
         }
 
         // Bold Clock Hero + Compact Date (Mon 07 Dec)
@@ -176,27 +177,32 @@ public class DashboardWidgetRenderer {
 
         int primaryAccent;
         int secondaryAccent;
+        int trackColor = 0x2EFFFFFF;
         if (style == WidgetPrefs.STYLE_MONET) {
             MonetColors m = MonetColors.from(context);
             views.setImageViewResource(R.id.bg_surface, R.drawable.bg_card);
-            views.setInt(R.id.bg_surface, "setColorFilter", m.outerSurface);
+            views.setInt(R.id.bg_surface, "setColorFilter", m.tileSurface);
             primaryAccent = m.accentSoft;
             secondaryAccent = m.accent;
+            trackColor = m.trackDark;
         } else if (style == WidgetPrefs.STYLE_NOTHING) {
             views.setImageViewResource(R.id.bg_surface, R.drawable.bg_card);
             views.setInt(R.id.bg_surface, "setColorFilter", 0xFF111111);
             primaryAccent = 0xFFD71921;
             secondaryAccent = 0xFFFFFFFF;
+            trackColor = 0xFF282828;
         } else if (style == WidgetPrefs.STYLE_GLASS) {
             views.setImageViewResource(R.id.bg_surface, R.drawable.bg_card_glass);
             views.setInt(R.id.bg_surface, "setColorFilter", 0);
             primaryAccent = 0xFF5EEAD4;
             secondaryAccent = 0xFF60A5FA;
         } else {
+            MonetColors m = MonetColors.materialYou(context);
             views.setImageViewResource(R.id.bg_surface, R.drawable.bg_card);
-            views.setInt(R.id.bg_surface, "setColorFilter", 0xEE131820);
-            primaryAccent = 0xFF4ADE80;
-            secondaryAccent = 0xFF60A5FA;
+            views.setInt(R.id.bg_surface, "setColorFilter", m.tileSurface);
+            primaryAccent = m.accentSoft;
+            secondaryAccent = m.accent;
+            trackColor = m.trackDark;
         }
 
         // GPS Weather
@@ -227,11 +233,11 @@ public class DashboardWidgetRenderer {
 
         // Storage Pie
         views.setTextViewText(R.id.txt_storage, t.storageUsedPct + "%");
-        views.setImageViewBitmap(R.id.img_storage_pie, drawStorageDonut(t.storageUsedPct, secondaryAccent, 0x2EFFFFFF));
+        views.setImageViewBitmap(R.id.img_storage_pie, drawStorageDonut(t.storageUsedPct, secondaryAccent, trackColor));
 
         // RAM Ring
         views.setTextViewText(R.id.txt_ram, t.ramUsedPct + "%");
-        views.setImageViewBitmap(R.id.img_ram_ring, drawRamRing(t.ramUsedPct, secondaryAccent, 0x2EFFFFFF));
+        views.setImageViewBitmap(R.id.img_ram_ring, drawRamRing(t.ramUsedPct, secondaryAccent, trackColor));
 
         // Device Temp Wave
         views.setTextViewText(R.id.txt_temp_dev, String.format(Locale.ROOT, "%.0f°C", t.batteryTempC));

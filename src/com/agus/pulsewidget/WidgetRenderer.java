@@ -31,8 +31,18 @@ public class WidgetRenderer {
             colors.onAccent = m.onAccent;
             colors.primaryText = m.textPrimary;
             colors.secondaryText = m.textMuted;
-            colors.progressTrack = 0x33FFFFFF;
-            colors.placeholderBg = m.outerSurface;
+            colors.progressTrack = m.trackDark;
+            colors.placeholderBg = m.trackDark;
+        } else if (style == WidgetPrefs.STYLE_MATERIAL_YOU) {
+            MonetColors m = MonetColors.materialYou(context);
+            colors = new ColorExtractor.PaletteColors();
+            colors.surface = m.tileSurface;
+            colors.accent = m.accentSoft;
+            colors.onAccent = m.onAccent;
+            colors.primaryText = m.textPrimary;
+            colors.secondaryText = m.textMuted;
+            colors.progressTrack = m.trackDark;
+            colors.placeholderBg = m.trackDark;
         } else {
             colors = ColorExtractor.extractForStyle(state.albumArt, style);
         }

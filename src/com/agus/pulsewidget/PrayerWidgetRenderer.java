@@ -44,8 +44,8 @@ public class PrayerWidgetRenderer {
 
         int accent;
         int onAccent;
-        int idlePill;
         int hijriColor;
+        int idleMatteColor = 0; // 0 = use translucent glass pill
 
         if (style == WidgetPrefs.STYLE_MONET) {
             MonetColors m = MonetColors.from(context);
@@ -54,28 +54,29 @@ public class PrayerWidgetRenderer {
             accent = m.accentSoft;
             onAccent = m.onAccent;
             hijriColor = m.accent;
+            idleMatteColor = m.trackDark;
         } else if (style == WidgetPrefs.STYLE_NOTHING) {
             views.setImageViewResource(R.id.bg_surface, R.drawable.bg_card);
-            views.setInt(R.id.bg_surface, "setColorFilter", 0xFF111111);
+            views.setInt(R.id.bg_surface, "setColorFilter", 0xFF141414);
             accent = 0xFFD71921;
             onAccent = 0xFFFFFFFF;
-            idlePill = 0x1AFFFFFF;
             hijriColor = 0xCCFFFFFF;
+            idleMatteColor = 0xFF222222;
         } else if (style == WidgetPrefs.STYLE_GLASS) {
             views.setImageViewResource(R.id.bg_surface, R.drawable.bg_card_glass);
             views.setInt(R.id.bg_surface, "setColorFilter", 0);
             accent = 0xFFE6C26E;
             onAccent = 0xFF121814;
-            idlePill = 0x1FFFFFFF;
             hijriColor = 0xE6E6C26E;
         } else {
-            // Islamic Deep Emerald + Warm Gold
-            views.setImageViewResource(R.id.bg_surface, R.drawable.bg_card_islamic);
-            views.setInt(R.id.bg_surface, "setColorFilter", 0);
-            accent = 0xFFE6C26E;
-            onAccent = 0xFF0E241E;
-            idlePill = 0x1AFFFFFF;
-            hijriColor = 0xE6E6C26E;
+            // Unified Material You matching Dashboard & Music
+            MonetColors m = MonetColors.materialYou(context);
+            views.setImageViewResource(R.id.bg_surface, R.drawable.bg_card);
+            views.setInt(R.id.bg_surface, "setColorFilter", m.tileSurface);
+            accent = m.accentSoft;
+            onAccent = m.onAccent;
+            hijriColor = m.accent;
+            idleMatteColor = m.trackDark;
         }
 
         views.setInt(R.id.ic_crescent, "setColorFilter", accent);
@@ -98,6 +99,11 @@ public class PrayerWidgetRenderer {
                 views.setInt(BG_IDS[i], "setColorFilter", accent);
                 views.setTextColor(LBL_IDS[i], onAccent);
                 views.setTextColor(VAL_IDS[i], onAccent);
+            } else if (idleMatteColor != 0) {
+                views.setImageViewResource(BG_IDS[i], R.drawable.bg_prayer_pill);
+                views.setInt(BG_IDS[i], "setColorFilter", idleMatteColor);
+                views.setTextColor(LBL_IDS[i], 0xB8F8F5EC);
+                views.setTextColor(VAL_IDS[i], 0xFFF8F5EC);
             } else {
                 views.setImageViewResource(BG_IDS[i], R.drawable.bg_prayer_pill_idle);
                 views.setInt(BG_IDS[i], "setColorFilter", 0);
