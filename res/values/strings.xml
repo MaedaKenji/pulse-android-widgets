@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pulse Media Widget</string>
+    <string name="listener_label">Pulse Media Controller</string>
+    <string name="widget_expanded_name">Pulse Music (4x2)</string>
+    <string name="widget_compact_name">Pulse Music (4x1)</string>
+    <string name="widget_expanded_desc">Modern Material 3 music controller with dynamic album colors and progress bar</string>
+    <string name="widget_compact_desc">Sleek compact music controller bar with album art and playback controls</string>
+    <string name="widget_prayer_name">Pulse Salah Times (4x2)</string>
+    <string name="widget_prayer_desc">Standalone GPS-based Islamic prayer times with Hijri date and all 5 daily prayers</string>
+    <string name="widget_dashboard_name">Pulse Dashboard (4x2)</string>
+    <string name="widget_dashboard_desc">Modern Bento dashboard with GPS weather, clock, speed gauge, battery, storage, RAM and temperature</string>
+    <string name="widget_dashboard_v2_name">Pulse Clean Dashboard V2 (4x2)</string>
+    <string name="widget_dashboard_v2_desc">Minimal editorial date, clock, GPS weather, storage, RAM and temp (no speed or battery)</string>
+</resources>
